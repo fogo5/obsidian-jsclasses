@@ -493,7 +493,7 @@ export default noteTheme(`
 :is(.parchment .markdown-preview-view, .markdown-preview-view.parchment) {
     display: flex;
     flex-direction: column;
-    font: normal normal normal var(--font-text-size)/1.75 'IM Fell English', Helvetica, Arial, sans-serif;
+    font: normal normal normal 100%/1.75 'IM Fell English', Helvetica, Arial, sans-serif;
     color: var(--parch-ink);
     background: transparent;
     scroll-timeline-name: --parch-read;
@@ -532,12 +532,10 @@ export default noteTheme(`
     content: "";
     position: sticky;
     z-index: 20;
-    flex: none !important;
+    flex: none;
     display: block;
     width: min(calc(var(--file-line-width) + 6em), 100%);
-    height: var(--parch-roll-height) !important;
-    min-height: var(--parch-roll-height) !important;
-    max-height: var(--parch-roll-height) !important;
+    height: var(--parch-roll-height);
     margin: 0 auto;
     background:
         linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0)), var(--parch-noise),
@@ -581,6 +579,8 @@ export default noteTheme(`
 :is(.parchment .markdown-preview-view, .markdown-preview-view.parchment) h2 { font-size: 1.7em; }
 :is(.parchment .markdown-preview-view, .markdown-preview-view.parchment) h3 { font-size: 1.4em; }
 :is(.parchment .markdown-preview-view, .markdown-preview-view.parchment) p {
+    font-size: 1.2em;
+    line-height: 1.6;
     text-align: justify;
 }
 :is(.parchment .markdown-preview-view, .markdown-preview-view.parchment) a {
@@ -626,65 +626,68 @@ export default noteTheme(`
     display: none !important;
 }
 
-/* ── Canvas nodes: one scroll for reading and editing ──
-   Slimmer rolls the full width of the node, a sheet a little narrower than
-   the rolls, no scrollbar. Editing runs in an iframe whose body has
-   .canvas-node-iframe-body, so both are matched. */
-:is(.canvas-node, .canvas-node-iframe-body) {
-    --parch-roll-height: 22px;
-    --parch-canvas-inset: 1em;     /* sheet edge to roll end */
-    --parch-canvas-pad: 2em;       /* sheet edge to text */
+/* ── Canvas: editing looks like reading ──
+   Reading view in a canvas node gets Obsidian's embed layout: 30px padding,
+   16px rolls inside it, and a sheet that starts above the top roll and ends
+   below the bottom one, so its ragged edges peek out. Editing runs in an
+   iframe (body.canvas-node-iframe-body) with none of that, so the same
+   geometry is rebuilt here. Keep these numbers in step with reading view. */
+.canvas-node-iframe-body .markdown-source-view.mod-cm6.parchment {
+    --parch-cv-pad: 30px;          /* Obsidian's padding around a canvas embed */
+    --parch-cv-roll: 16px;         /* roll height in a canvas embed */
+    --parch-cv-scrollbar: 12px;    /* reading view keeps room for a scrollbar */
+    --parch-cv-text: 18px;
+    --parch-cv-line: 1.6;
 }
 
-.canvas-node .markdown-preview-view.parchment {
-    padding: 0 !important;
-    scrollbar-width: none;
-}
-.canvas-node .markdown-preview-view.parchment::before,
-.canvas-node .markdown-preview-view.parchment::after {
-    width: 100% !important;
-}
-.canvas-node .markdown-preview-view.parchment > .markdown-preview-sizer {
-    max-width: calc(100% - 2 * var(--parch-canvas-inset)) !important;
-    padding: calc(var(--parch-roll-height) / 2 + 1em) var(--parch-canvas-pad) calc(var(--parch-roll-height) / 2 + 1em) !important;
-}
-
+/* rolls: inside the padding, the width reading view gives them */
 .canvas-node-iframe-body .markdown-source-view.mod-cm6.parchment .cm-editor::before,
 .canvas-node-iframe-body .markdown-source-view.mod-cm6.parchment .cm-editor::after {
-    width: 100%;
-    margin-top: 0;
-    margin-bottom: 0;
     position: absolute;
-    left: 0;
+    left: var(--parch-cv-pad);
+    width: calc(100% - 2 * var(--parch-cv-pad) - var(--parch-cv-scrollbar));
+    height: var(--parch-cv-roll);
+    margin: 0;
 }
-.canvas-node-iframe-body .markdown-source-view.mod-cm6.parchment .cm-editor::before { top: 0; }
-.canvas-node-iframe-body .markdown-source-view.mod-cm6.parchment .cm-editor::after { top: auto; bottom: 0; }
-.canvas-node-iframe-body .markdown-source-view.mod-cm6.parchment .cm-scroller {
-    scrollbar-width: none;
-    padding: 0 !important;
-}
-.canvas-node-iframe-body .markdown-source-view.mod-cm6.parchment .cm-sizer {
-    max-width: calc(100% - 2 * var(--parch-canvas-inset) - 2 * var(--parch-canvas-pad)) !important;
-    min-height: calc(100% - var(--parch-roll-height) / 2) !important;
-    margin: calc(var(--parch-roll-height) / 2) auto 0 !important;
-    padding: calc(var(--parch-roll-height) / 2 + 1em) 0 !important;
-}
-.canvas-node-iframe-body .markdown-source-view.mod-cm6.parchment .cm-sizer::before {
-    top: 0;
-    bottom: 0;
-    left: calc(-1 * var(--parch-canvas-pad));
-    right: calc(-1 * var(--parch-canvas-pad));
-}
+.canvas-node-iframe-body .markdown-source-view.mod-cm6.parchment .cm-editor::before { top: var(--parch-cv-pad); bottom: auto; }
+.canvas-node-iframe-body .markdown-source-view.mod-cm6.parchment .cm-editor::after { top: auto; bottom: var(--parch-cv-pad); }
 
-/* Obsidian's canvas spacers would push the sheet down */
+/* no spacers, no scrollbar */
+.canvas-node-iframe-body .markdown-source-view.mod-cm6.parchment .cm-scroller {
+    padding: 0 !important;
+    scrollbar-width: none;
+}
 .canvas-node-iframe-body .markdown-source-view.mod-cm6.parchment .cm-scroller::before,
-.canvas-node-iframe-body .markdown-source-view.mod-cm6.parchment .cm-scroller::after {
+.canvas-node-iframe-body .markdown-source-view.mod-cm6.parchment .cm-scroller::after,
+.canvas-node-iframe-body .markdown-source-view.mod-cm6.parchment .cm-gutters {
     display: none !important;
 }
-/* text the same size in both modes (also over the canvas_note_parchment snippet's 1.2em) */
-.canvas-node .markdown-preview-view.parchment p {
-    font-size: inherit !important;
-    line-height: inherit !important;
-    margin-block: 0 1.75em !important;  /* one blank line, as in the editor */
+
+/* the sheet: from just above the top roll to just below the bottom one */
+.canvas-node-iframe-body .markdown-source-view.mod-cm6.parchment .cm-sizer {
+    box-sizing: border-box;
+    flex: none !important;
+    width: calc(100% - 2 * var(--parch-cv-pad) - var(--parch-cv-scrollbar) - 30px) !important;
+    max-width: none !important;
+    min-height: calc(100% - 2 * (var(--parch-cv-pad) - 4px)) !important;
+    margin: calc(var(--parch-cv-pad) - 4px) calc(var(--parch-cv-pad) + var(--parch-cv-scrollbar) + 15px) calc(var(--parch-cv-pad) - 4px) calc(var(--parch-cv-pad) + 15px) !important;
+    padding: 55px 37.5px !important;
+}
+.canvas-node-iframe-body .markdown-source-view.mod-cm6.parchment .cm-sizer::before {
+    inset: 0;
+}
+
+/* text: the size, line height and paragraph gaps of reading view */
+.canvas-node-iframe-body .markdown-source-view.mod-cm6.parchment .cm-content {
+    font-size: var(--parch-cv-text);
+    line-height: var(--parch-cv-line);
+    padding: 0 !important;
+}
+.canvas-node-iframe-body .markdown-source-view.mod-cm6.parchment .cm-line {
+    padding-inline: 0 !important;
+}
+/* an empty line between paragraphs is as tall as reading view's paragraph gap */
+.canvas-node-iframe-body .markdown-source-view.mod-cm6.parchment .cm-line:has(> br:only-child) {
+    line-height: var(--parch-cv-text);
 }
 `);
