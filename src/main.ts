@@ -255,7 +255,12 @@ export default class JsClassesPlugin extends Plugin {
 						view.requestMeasure({
 							key: this,
 							read: () => null,
-							write: () => plugin.tagLineElements(view, this.lineClasses),
+							write: () => {
+								plugin.tagLineElements(view, this.lineClasses);
+								// like cssclasses: the script names go on the editor's view, also inside canvas nodes
+								const file = view.state.field(editorInfoField, false)?.file ?? null;
+								plugin.syncViewClasses(view.dom.closest<HTMLElement>(".markdown-source-view"), plugin.classesForFile(file));
+							},
 						});
 					}
 				},
@@ -443,12 +448,38 @@ export default class JsClassesPlugin extends Plugin {
 		}
 	}
 
+	/* ── classes on embedded views (canvas nodes, embeds, hover previews) ── */
+
+	/**
+	 * Put the script names on a rendered view as classes, where Obsidian puts
+	 * `cssclasses`, so CSS like `.markdown-preview-view.parchment` or
+	 * `.canvas-node:has(.parchment)` keeps working. Classes this added are
+	 * remembered on the element, so they can be taken off again.
+	 */
+	syncViewClasses(host: HTMLElement | null, names: string[]) {
+		if (!host) return;
+		const had = (host.dataset.jsclassesView ?? "").split(" ").filter(Boolean);
+		if (!had.length && !names.length) return;
+		for (const n of had) if (!names.includes(n)) host.classList.remove(n);
+		for (const n of names) host.classList.add(n);
+		if (names.length) host.dataset.jsclassesView = names.join(" ");
+		else delete host.dataset.jsclassesView;
+	}
+
+	/** Post-processors run before the section is in the page, so wait for it briefly. */
+	private classPreviewOnceAttached(el: HTMLElement, names: string[], tries = 0) {
+		const host = el.closest<HTMLElement>(".markdown-preview-view");
+		if (host) this.syncViewClasses(host, names);
+		else if (tries < 20) requestAnimationFrame(() => this.classPreviewOnceAttached(el, names, tries + 1));
+	}
+
 	/* ── Reading view ── */
 
 	renderSection(el: HTMLElement, ctx: MarkdownPostProcessorContext) {
 		const file = this.app.vault.getFileByPath(ctx.sourcePath);
 		const fm = ctx.frontmatter ?? (file ? this.app.metadataCache.getFileCache(file)?.frontmatter : undefined);
 		const names = this.classesFor(fm);
+		this.classPreviewOnceAttached(el, names);
 		if (!names.length) return;
 
 		const info = ctx.getSectionInfo(el);

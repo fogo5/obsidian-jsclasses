@@ -22,7 +22,7 @@ A note lists the scripts it wants in its `jsclasses` property, as one name or a 
 
 Scripts can hook into both views. In Live Preview they can add classes to editor lines, including the lines Obsidian replaces with its own widgets, such as dividers and embeds. In Reading view they get each rendered block.
 
-A script can include its own CSS, which is added to the page while the script is in use. Notes that use a script also get its name as a class on their view, the way `cssclasses` works, so the CSS can scope its rules with `.name`.
+A script can include its own CSS, which is added to the page while the script is in use. Notes that use a script also get its name as a class in the same places `cssclasses` puts one, so the CSS can scope its rules with `.name`. That includes the note's own tab and also notes shown inside a canvas, embedded in another note or opened in a hover preview, so existing CSS such as `.canvas-node:has(.parchment)` keeps working when you move a note from `cssclasses` to `jsclasses`.
 
 Scripts can be written in TypeScript without a build step, because the plugin converts them when it loads them. It also keeps a type file in the scripts folder, which gives you autocomplete and type checking in VS Code.
 

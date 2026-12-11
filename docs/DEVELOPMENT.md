@@ -43,6 +43,10 @@ A Markdown post-processor calls each script's `render(el, ctx)` per rendered sec
 
 `ctx.text()` and `ctx.lines()` are memoised the same way.
 
+## Classes on views
+
+Obsidian puts `cssclasses` on the `.markdown-preview-view` and `.markdown-source-view` of every place a note is shown, including canvas nodes, embeds and hover previews. `syncViewClasses` does the same for script names. In Reading view the post-processor waits (a few animation frames at most) for the section to be attached, then classes the `.markdown-preview-view` around it. In Live Preview the editor plugin classes the `.markdown-source-view` around the editor in its measure cycle. The names it added are kept in `data-jsclasses-view`, so they can be removed when a note's `jsclasses` change.
+
 ## Lifecycle
 
 `syncOpenViews` runs on `layout-change` and `file-open` (debounced). For each Markdown view it builds a key from the file path, the script names and the host's load generation. When the key changes, the old cleanups run, the script names are added as classes on the view's container (the `cssclasses` equivalent), and each script's `onOpen` is called. Cleanups come from `onOpen`'s return value and from `ctx.register`.

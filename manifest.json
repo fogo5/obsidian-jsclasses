@@ -1,7 +1,7 @@
 {
   "id": "jsclasses",
   "name": "JS Classes",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minAppVersion": "1.5.0",
   "description": "Like cssclasses, but for scripts: name a TypeScript/JS file from .obsidian/jsclasses in a note's `jsclasses` property and it hooks into that note.",
   "author": "fogo5",
