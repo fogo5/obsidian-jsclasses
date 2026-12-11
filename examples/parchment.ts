@@ -654,6 +654,7 @@ export default noteTheme(`
     flex: none !important;
 }
 .canvas-node .markdown-preview-view.parchment > .markdown-preview-sizer {
+    flex: 1 0 auto !important;   /* grow with the text (Obsidian's canvas CSS sets a 0 basis) */
     max-width: calc(100% - 2 * var(--parch-cv-inset)) !important;
     margin: calc(-1 * var(--parch-cv-roll) / 2) auto 0 !important;
     padding: calc(var(--parch-cv-roll) / 2 + 1em) var(--parch-cv-pad) !important;
@@ -687,12 +688,14 @@ export default noteTheme(`
     display: none !important;
 }
 .canvas-node-iframe-body .markdown-source-view.mod-cm6.parchment .cm-sizer {
+    flex: 1 0 auto !important;   /* grow with the text (Obsidian's canvas CSS sets a 0 basis) */
     box-sizing: border-box;
     width: calc(100% - 2 * var(--parch-cv-inset)) !important;
     max-width: none !important;
     min-height: calc(100% - var(--parch-cv-roll) / 2) !important;
     margin: calc(var(--parch-cv-roll) / 2) auto 0 !important;
-    padding: calc(var(--parch-cv-roll) / 2 + 1em) var(--parch-cv-pad) !important;
+    /* bottom: as much room after the last line as reading view's paragraph gap gives */
+    padding: calc(var(--parch-cv-roll) / 2 + 1em) var(--parch-cv-pad) calc(var(--parch-cv-roll) / 2 + 2.75em) !important;
 }
 .canvas-node-iframe-body .markdown-source-view.mod-cm6.parchment .cm-sizer::before {
     inset: 0;
