@@ -14,7 +14,9 @@ Technical notes behind the [README](../README.md).
 
 `ScriptHost.loadAll` reads every `.ts`/`.js` file in `<configDir>/jsclasses/` into memory, so `require("./sibling")` can be synchronous. A script is only *evaluated* the first time a note asks for it (`host.get`): Sucrase strips types and converts `import`/`export` to CommonJS, then the code runs in `new Function("exports", "require", "module", …)` with a `//# sourceURL=jsclasses/<name>` so it shows up by name in DevTools. `require` resolves `obsidian`, `@codemirror/view`, `@codemirror/state`, `jsclasses` (types only, an empty object) and `./siblings`. Cycles get the partial `exports`, as in Node.
 
-A script's `css` is injected as `<style id="jsclasses-<name>">` when it's first evaluated, and stays until the next reload or until the plugin unloads.
+A script's `css` is injected as `<style id="jsclasses-<name>">` when it's first evaluated, and stays until the next reload or until the plugin unloads. A reload brings back every script that was loaded before it, so CSS used only by canvas nodes or embeds doesn't disappear until a tab re-renders.
+
+Notes edited inside a canvas node run in an iframe, and popout windows are separate documents too. Obsidian copies the app's styles into an iframe only when it creates it, so the plugin adds script CSS to any other document it sees an editor or a rendered note in (`ensureStylesIn`), and removes it from all of them on reload.
 
 Errors are caught per script and per hook (`host.call`), logged once per load, shown as a notice, and kept in `host.errors` for the settings tab. One broken script never stops the others.
 

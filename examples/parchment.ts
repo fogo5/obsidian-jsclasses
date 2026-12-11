@@ -6,8 +6,8 @@
  *
  * Ported from the note_parchment.css snippet. Level-2 headings are numbered by the
  * script from the whole note (see _note-theme.ts), so the numerals no longer
- * restart when you scroll. Styles Live Preview; reading view is unstyled,
- * as before.
+ * restart when you scroll. Styles Live Preview and reading view, including
+ * notes shown in a canvas or embedded in another note.
  */
 import { noteTheme } from "./_note-theme";
 
@@ -56,15 +56,15 @@ export default noteTheme(`
 /* Cursor color */
 
 /* Parchment-colored caret */
-.parchment .markdown-source-view.mod-cm6 .cm-content,
-.parchment .markdown-source-view.mod-cm6 .cm-scroller,
-.parchment .markdown-source-view.mod-cm6 .cm-editor,
-.parchment .markdown-source-view.mod-cm6 {
+:is(.parchment .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.parchment) .cm-content,
+:is(.parchment .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.parchment) .cm-scroller,
+:is(.parchment .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.parchment) .cm-editor,
+:is(.parchment .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.parchment) {
     caret-color: var(--parch-ink) !important;
 }
 
 /* Quill nib cursor */
-.parchment .markdown-source-view.mod-cm6 .cm-cursor {
+:is(.parchment .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.parchment) .cm-cursor {
     border-left: none !important;
     width: 8px;
     margin-left: -3px;
@@ -75,7 +75,7 @@ export default noteTheme(`
 }
 
 /* Transparent editor background so the parchment shape shows through */
-.parchment .markdown-source-view.mod-cm6 .cm-editor {
+:is(.parchment .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.parchment) .cm-editor {
     background: transparent !important;
     position: relative;
     z-index: 1;
@@ -83,7 +83,7 @@ export default noteTheme(`
 }
 
 /* Font and text color for source view */
-.parchment .markdown-source-view.mod-cm6 .cm-scroller {
+:is(.parchment .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.parchment) .cm-scroller {
     font: normal normal normal 100%/1.75 'IM Fell English', Helvetica, Arial, sans-serif;
     color: var(--parch-ink) !important;
     padding: 2em, 4em !important;
@@ -91,14 +91,14 @@ export default noteTheme(`
 }
 
 /* Wavy parchment shape — on cm-sizer so it scrolls - We attach ::before and ::after to give it the parchment look */
-.parchment .markdown-source-view.mod-cm6 .cm-sizer {
+:is(.parchment .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.parchment) .cm-sizer {
     position: relative;
     max-width: min(var(--file-line-width), calc(100% - 4em));
     margin-top: 3em;
 }
 
 /* The main parchment shape, with noise and wavy filter, attached to the cm-sizer so it scrolls with the content. We use ::before so that it appears behind the text. We extend it beyond the viewport on all sides to create the illusion of an infinite scroll of parchment. */
-.parchment .markdown-source-view.mod-cm6 .cm-sizer::before {
+:is(.parchment .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.parchment) .cm-sizer::before {
     content: "";
     position: absolute;
     top: calc(-1 * (var(--parch-roll-height) + 5.6em)); /* need +5 to account for pretty properties banner*/
@@ -124,7 +124,7 @@ export default noteTheme(`
 }
 
 /* Top scroll roll */
-.parchment .markdown-source-view.mod-cm6 .cm-editor::before {
+:is(.parchment .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.parchment) .cm-editor::before {
     content: "";
     position: sticky;
     top: 0;
@@ -152,7 +152,7 @@ export default noteTheme(`
 }
 
 /* Bottom scroll roll */
-.parchment .markdown-source-view.mod-cm6 .cm-editor::after {
+:is(.parchment .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.parchment) .cm-editor::after {
     content: "";
     position: sticky;
     bottom: 0;
@@ -180,7 +180,7 @@ export default noteTheme(`
 
 /* Fix for banner image */
 
-.parchment .markdown-source-view.mod-cm6 .banner-image:not(:empty) {
+:is(.parchment .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.parchment) .banner-image:not(:empty) {
     z-index: 10;
     max-width: min(var(--file-line-width), calc(100% - 5em));
     margin: 25px auto;
@@ -195,12 +195,12 @@ export default noteTheme(`
 }
 
 .parchment .cm-scroller:has(.banner-image:not(:empty)) > .cm-sizer,
-.parchment .markdown-source-view:has(.banner-image:not(:empty)) > .markdown-preview-sizer {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment):has(.banner-image:not(:empty)) > .markdown-preview-sizer {
   --pp-banner-top-spacing: calc(var(--banner-height) + var(--banner-margin));
   margin-top: calc(var(--pp-banner-top-spacing) + 20px);
 }
 
-.parchment .markdown-source-view.mod-cm6 .metadata-side-image:not(:empty) {
+:is(.parchment .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.parchment) .metadata-side-image:not(:empty) {
     margin: 10px;
     z-index: 10;
     width: calc(100% - 5em);
@@ -214,36 +214,36 @@ export default noteTheme(`
  FRONTMATTER PROPERTIES
    ══════════════════════════════════════════ */
 
-.parchment .markdown-source-view.mod-cm6 .metadata-properties {
+:is(.parchment .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.parchment) .metadata-properties {
     font-family: 'IM Fell English', serif;
     color: var(--parch-ink);
 }
 
-.parchment .markdown-source-view.mod-cm6 .metadata-properties-heading, 
-.parchment .markdown-source-view.mod-cm6 .metadata-properties-title {
+:is(.parchment .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.parchment) .metadata-properties-heading, 
+:is(.parchment .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.parchment) .metadata-properties-title {
     font-family: 'Pirata One', sans-serif;
     color: var(--parch-darker);
 }
 
-.parchment .markdown-source-view.mod-cm6 .metadata-property-key .metadata-property-key-input {
+:is(.parchment .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.parchment) .metadata-property-key .metadata-property-key-input {
     color: var(--parch-ink-light);
     font-style: italic;
 }
 
-.parchment .markdown-source-view.mod-cm6 .metadata-property-value .metadata-input-text,
-.parchment .markdown-source-view.mod-cm6 .metadata-property-value input,
-.parchment .markdown-source-view.mod-cm6 .metadata-property-value select,
-.parchment .markdown-source-view.mod-cm6 .metadata-property-value textarea {
+:is(.parchment .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.parchment) .metadata-property-value .metadata-input-text,
+:is(.parchment .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.parchment) .metadata-property-value input,
+:is(.parchment .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.parchment) .metadata-property-value select,
+:is(.parchment .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.parchment) .metadata-property-value textarea {
     color: var(--parch-ink);
 }
 
-.parchment .markdown-source-view.mod-cm6 .metadata-property-value .metadata-input-text::placeholder,
-.parchment .markdown-source-view.mod-cm6 .metadata-property-value input::placeholder {
+:is(.parchment .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.parchment) .metadata-property-value .metadata-input-text::placeholder,
+:is(.parchment .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.parchment) .metadata-property-value input::placeholder {
     color: var(--parch-darker);
     opacity: 0.5;
 }
 
-.parchment .markdown-source-view.mod-cm6 .metadata-add-button {
+:is(.parchment .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.parchment) .metadata-add-button {
     color: var(--parch-darker);
     opacity: 0.6;
 }
@@ -252,12 +252,12 @@ export default noteTheme(`
    TYPOGRAPHY (both modes)
    ══════════════════════════════════════════ */
 
-.parchment .markdown-source-view h1,
-.parchment .markdown-source-view h2,
-.parchment .markdown-source-view h3,
-.parchment .markdown-source-view h1,
-.parchment .markdown-source-view h2,
-.parchment .markdown-source-view h3 {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) h1,
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) h2,
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) h3,
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) h1,
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) h2,
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) h3 {
     font-family: 'Pirata One', sans-serif;
     color: DimGray;
     text-align: center;
@@ -265,17 +265,17 @@ export default noteTheme(`
     position: relative;
 }
 
-.parchment .markdown-source-view h1,
-.parchment .markdown-source-view h1 { font-size: 2em; }
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) h1,
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) h1 { font-size: 2em; }
 
-.parchment .markdown-source-view h2,
-.parchment .markdown-source-view h2 { font-size: 1.7em; }
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) h2,
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) h2 { font-size: 1.7em; }
 
-.parchment .markdown-source-view h3,
-.parchment .markdown-source-view h3 { font-size: 1.4em; }
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) h3,
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) h3 { font-size: 1.4em; }
 
-.parchment .markdown-source-view p,
-.parchment .markdown-source-view p {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) p,
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) p {
     font-size: 1.2em;
     line-height: 1.6;
     text-align: justify;
@@ -283,32 +283,32 @@ export default noteTheme(`
 }
 
 /* ── Links & emphasis ── */
-.parchment .markdown-source-view a,
-.parchment .markdown-source-view .cm-hmd-internal-link {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) a,
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) .cm-hmd-internal-link {
     color: var(--parch-ink-light);
     text-decoration-color: rgba(127, 51, 0, 0.4);
 }
 
-.parchment .markdown-source-view strong,
-.parchment .markdown-source-view b,
-.parchment .markdown-source-view .cm-strong {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) strong,
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) b,
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) .cm-strong {
     color: var(--parch-ink-bold);
 }
 
-.parchment .markdown-source-view em,
-.parchment .markdown-source-view em {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) em,
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) em {
     color: #6b3a1f;
 }
 
 /* ── Abbreviation tooltips ── */
-.parchment .markdown-source-view abbr[data-tip] {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) abbr[data-tip] {
     text-decoration: none;
     border-bottom: none;
     position: static;
     cursor: help;
 }
 
-.parchment .markdown-source-view abbr[data-tip]::after {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) abbr[data-tip]::after {
     content: "?";
     font-family: 'IM Fell English', serif;
     font-size: 0.5em;
@@ -327,14 +327,14 @@ export default noteTheme(`
     transition-delay: var(--tooltip-delay-out);
 }
 
-.parchment .markdown-source-view abbr[data-tip]:hover::after {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) abbr[data-tip]:hover::after {
     opacity: 0.8;
     transition: opacity var(--tooltip-transition);
     transition-delay: var(--tooltip-delay);
 }
 
 /* Custom styled tooltip for abbr */
-.parchment .markdown-source-view abbr[data-tip]::before {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) abbr[data-tip]::before {
     content: attr(data-tip);
     position: absolute;
     left: 0;
@@ -357,7 +357,7 @@ export default noteTheme(`
     z-index: 10;
 }
 
-.parchment .markdown-source-view abbr[data-tip]:hover::before {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) abbr[data-tip]:hover::before {
     opacity: 1;
     transition: opacity var(--tooltip-transition);
     transition-delay: var(--tooltip-delay);
@@ -382,7 +382,7 @@ export default noteTheme(`
 
 
 /* ── Horizontal rules as aged dividers ── */
-.parchment .markdown-source-view hr {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) hr {
     border: none;
     border-top: 2px solid rgba(127, 51, 0, 0.25);
     margin: 1.5em 3em;
@@ -393,22 +393,22 @@ export default noteTheme(`
 /* ── Dataview tables ── */
 
 /* Remove dark border from embedded blocks (dataview, dataviewjs, etc.) */
-.parchment .markdown-source-view .cm-embed-block {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) .cm-embed-block {
     border: none !important;
     outline: none !important;
     box-shadow: none !important;
     background: transparent !important;
 }
 
-.parchment .markdown-source-view .cm-embed-block:hover {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) .cm-embed-block:hover {
     border: none !important;
     outline: none !important;
     box-shadow: none !important;
     background: transparent !important;
 }
 
-.parchment .markdown-source-view .block-language-dataview,
-.parchment .markdown-source-view .block-language-dataviewjs {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) .block-language-dataview,
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) .block-language-dataviewjs {
     font-family: 'IM Fell English', serif;
     color: var(--parch-ink);
     border: none !important;
@@ -417,11 +417,11 @@ export default noteTheme(`
     background: transparent !important;
 }
 
-.parchment .markdown-source-view .dataview.table-view-table {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) .dataview.table-view-table {
     border-collapse: collapse;
 }
 
-.parchment .markdown-source-view .dataview.table-view-table thead th {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) .dataview.table-view-table thead th {
     font-family: 'IM Fell English', serif;
     font-style: italic;
     color: var(--parch-darker);
@@ -429,35 +429,35 @@ export default noteTheme(`
     background: transparent;
 }
 
-.parchment .markdown-source-view .dataview.table-view-table tbody tr {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) .dataview.table-view-table tbody tr {
     border-bottom: 1px solid rgba(184, 151, 106, 0.3);
     background: transparent;
 }
 
-.parchment .markdown-source-view .dataview.table-view-table tbody tr:hover {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) .dataview.table-view-table tbody tr:hover {
     background: rgba(184, 151, 106, 0.1);
 }
 
-.parchment .markdown-source-view .dataview.table-view-table td,
-.parchment .markdown-source-view .dataview.table-view-table th {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) .dataview.table-view-table td,
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) .dataview.table-view-table th {
     background: transparent;
 }
 
-.parchment .markdown-source-view .dataview.table-view-table a {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) .dataview.table-view-table a {
     color: var(--parch-ink-light);
 }
 
-.parchment .markdown-source-view .dataview .small-text {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) .dataview .small-text {
     color: var(--parch-darker);
     opacity: 0.6;
 }
 
-.parchment .markdown-source-view .dataview-error-box {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) .dataview-error-box {
     border: none;
     background: transparent;
 }
 
-.parchment .markdown-source-view .dataview-error-message {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) .dataview-error-message {
     font-family: 'IM Fell English', serif;
     font-style: italic;
     color: var(--parch-darker);
@@ -466,11 +466,11 @@ export default noteTheme(`
 
 
 /* ── Decorative Roman numeral numerals on h2 headings ── */
-.parchment .markdown-source-view .HyperMD-header-2.cm-line {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) .HyperMD-header-2.cm-line {
     position: relative;
 }
 
-.parchment .markdown-source-view .HyperMD-header-2.cm-line.jsc-h2::before {
+:is(.parchment .markdown-source-view, .markdown-source-view.parchment) .HyperMD-header-2.cm-line.jsc-h2::before {
     content: var(--jsc-roman);
     position: absolute;
     left: 0px;
@@ -482,5 +482,158 @@ export default noteTheme(`
     line-height: 1;
     color: rgba(59, 35, 20, 0.12);
     pointer-events: none;
+}
+
+/* ══════════════════════════════════════════
+   READING VIEW — also canvas nodes, embeds and hover previews
+   The same scroll as Live Preview: rolled ends that stay at the top and
+   bottom, and a wavy, noisy sheet of parchment behind the text.
+   ══════════════════════════════════════════ */
+
+:is(.parchment .markdown-preview-view, .markdown-preview-view.parchment) {
+    display: flex;
+    flex-direction: column;
+    font: normal normal normal 100%/1.75 'IM Fell English', Helvetica, Arial, sans-serif;
+    color: var(--parch-ink);
+    background: transparent;
+    scroll-timeline-name: --parch-read;
+}
+
+/* the sheet: the sizer fills the view, so short notes still get a full page */
+:is(.parchment .markdown-preview-view, .markdown-preview-view.parchment) > .markdown-preview-sizer {
+    position: relative;
+    z-index: 0;
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: min(var(--file-line-width), calc(100% - 2em));
+    margin: calc(-1 * var(--parch-roll-height) / 2) auto 0 !important;
+    padding: calc(var(--parch-roll-height) + 1em) 2.5em calc(var(--parch-roll-height) + 1em) !important;
+    min-height: 0 !important;
+}
+
+:is(.parchment .markdown-preview-view, .markdown-preview-view.parchment) > .markdown-preview-sizer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--parch-base);
+    background-image:
+        linear-gradient(to right, rgba(101, 67, 33, 0.3), transparent 50px),
+        linear-gradient(to left,  rgba(101, 67, 33, 0.3), transparent 50px),
+        var(--parch-noise);
+    background-blend-mode: normal, normal, multiply;
+    box-shadow: 2px 3px 20px black, 0 0 125px #8f5922 inset;
+    filter: var(--parch-wavy);
+}
+
+/* the rolls */
+:is(.parchment .markdown-preview-view, .markdown-preview-view.parchment)::before,
+:is(.parchment .markdown-preview-view, .markdown-preview-view.parchment)::after {
+    content: "";
+    position: sticky;
+    z-index: 20;
+    flex: none;
+    display: block;
+    width: min(calc(var(--file-line-width) + 6em), 100%);
+    height: var(--parch-roll-height);
+    margin: 0 auto;
+    background:
+        linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0)), var(--parch-noise),
+        repeating-linear-gradient(to bottom,
+            #8a6a48 0%, #a08060 10%, var(--parch-darker) 20%,
+            #e8d5b0 35%, #f2e6cc 50%, #e8d5b0 65%,
+            var(--parch-darker) 80%, #a08060 90%, #8a6a48 100%);
+    background-blend-mode: soft-light, normal;
+    background-size: auto, 100% 80px;
+    animation: roll-spin linear;
+    animation-timeline: --parch-read;
+}
+
+:is(.parchment .markdown-preview-view, .markdown-preview-view.parchment)::before {
+    top: 0;
+    order: -1;
+    border-radius: 0 0 4px 4px;
+    box-shadow:
+        0 4px 12px rgba(0,0,0,0.35), 0 2px 4px rgba(0,0,0,0.2),
+        inset 0 2px 3px rgba(255,255,255,0.25), inset 0 -1px 2px rgba(0,0,0,0.15);
+}
+
+:is(.parchment .markdown-preview-view, .markdown-preview-view.parchment)::after {
+    bottom: 0;
+    order: 99;
+    margin-top: calc(-1 * var(--parch-roll-height) / 2);
+    border-radius: 4px 4px 0 0;
+    box-shadow:
+        0 -4px 12px rgba(0,0,0,0.35), 0 -2px 4px rgba(0,0,0,0.2),
+        inset 0 -2px 3px rgba(255,255,255,0.25), inset 0 1px 2px rgba(0,0,0,0.15);
+}
+
+/* typography */
+:is(.parchment .markdown-preview-view, .markdown-preview-view.parchment) :is(h1, h2, h3) {
+    font-family: 'Pirata One', sans-serif;
+    color: DimGray;
+    margin: 0.5em 0;
+    position: relative;
+}
+:is(.parchment .markdown-preview-view, .markdown-preview-view.parchment) h1 { font-size: 2em; }
+:is(.parchment .markdown-preview-view, .markdown-preview-view.parchment) h2 { font-size: 1.7em; }
+:is(.parchment .markdown-preview-view, .markdown-preview-view.parchment) h3 { font-size: 1.4em; }
+:is(.parchment .markdown-preview-view, .markdown-preview-view.parchment) p {
+    font-size: 1.2em;
+    line-height: 1.6;
+    text-align: justify;
+}
+:is(.parchment .markdown-preview-view, .markdown-preview-view.parchment) a {
+    color: var(--parch-ink-light);
+    text-decoration-color: rgba(127, 51, 0, 0.4);
+}
+:is(.parchment .markdown-preview-view, .markdown-preview-view.parchment) :is(strong, b) { color: var(--parch-ink-bold); }
+:is(.parchment .markdown-preview-view, .markdown-preview-view.parchment) em { color: #6b3a1f; }
+:is(.parchment .markdown-preview-view, .markdown-preview-view.parchment) hr {
+    border: none;
+    border-top: 2px solid rgba(127, 51, 0, 0.25);
+    margin: 1.5em 3em;
+}
+:is(.parchment .markdown-preview-view, .markdown-preview-view.parchment) h2.jsc-h2::before {
+    content: var(--jsc-roman);
+    position: absolute;
+    left: 0;
+    top: 57%;
+    transform: translateY(-50%);
+    z-index: -1;
+    font-family: 'Pirata One', serif;
+    font-size: 4rem;
+    line-height: 1;
+    color: rgba(59, 35, 20, 0.12);
+    pointer-events: none;
+}
+
+/* ── Canvas: the scroll is the node ──
+   A canvas node showing a parchment note drops its own frame and background
+   (including the older canvas_note_parchment snippet's folded paper), so
+   only the scroll shows. */
+.canvas-node:has(:is(.markdown-preview-view, .markdown-source-view).parchment) .canvas-node-container {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+.canvas-node:has(:is(.markdown-preview-view, .markdown-source-view).parchment) .canvas-node-content {
+    background: none !important;
+    box-shadow: none !important;
+}
+.canvas-node:has(:is(.markdown-preview-view, .markdown-source-view).parchment) .canvas-node-content::before,
+.canvas-node:has(:is(.markdown-preview-view, .markdown-source-view).parchment) .canvas-node-content::after {
+    display: none !important;
+}
+
+/* in a canvas node the editor's sheet has less room around it (the editor runs in an iframe there) */
+:is(.canvas-node, .canvas-node-iframe-body) .markdown-source-view.mod-cm6.parchment .cm-sizer {
+    max-width: calc(100% - 3em);
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+:is(.canvas-node, .canvas-node-iframe-body) .markdown-source-view.mod-cm6.parchment .cm-sizer::before {
+    left: -1.2em;
+    right: -1.2em;
 }
 `);

@@ -44,15 +44,15 @@ export default noteTheme(`
    ══════════════════════════════════════════ */
 
 /* Stone-colored caret */
-.stone-tablet .markdown-source-view.mod-cm6 .cm-content,
-.stone-tablet .markdown-source-view.mod-cm6 .cm-scroller,
-.stone-tablet .markdown-source-view.mod-cm6 .cm-editor,
-.stone-tablet .markdown-source-view.mod-cm6 {
+:is(.stone-tablet .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.stone-tablet) .cm-content,
+:is(.stone-tablet .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.stone-tablet) .cm-scroller,
+:is(.stone-tablet .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.stone-tablet) .cm-editor,
+:is(.stone-tablet .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.stone-tablet) {
     caret-color: var(--stone-chisel) !important;
 }
 
 /* Chisel-point cursor */
-.stone-tablet .markdown-source-view.mod-cm6 .cm-cursor {
+:is(.stone-tablet .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.stone-tablet) .cm-cursor {
     border-left: none !important;
     width: 6px;
     margin-left: -2px;
@@ -63,14 +63,14 @@ export default noteTheme(`
 }
 
 /* Transparent editor background */
-.stone-tablet .markdown-source-view.mod-cm6 .cm-editor {
+:is(.stone-tablet .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.stone-tablet) .cm-editor {
     background: transparent !important;
     position: relative;
     z-index: 1;
 }
 
 /* Font and text color — chiseled inscription feel */
-.stone-tablet .markdown-source-view.mod-cm6 .cm-scroller {
+:is(.stone-tablet .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.stone-tablet) .cm-scroller {
     font: normal normal normal 100%/1.8 'Cormorant', 'Palatino Linotype', serif;
     color: var(--stone-chisel) !important;
     padding: 2em 4em !important;
@@ -81,12 +81,12 @@ export default noteTheme(`
 }
 
 /* Main stone tablet shape */
-.stone-tablet .markdown-source-view.mod-cm6 .cm-sizer {
+:is(.stone-tablet .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.stone-tablet) .cm-sizer {
     position: relative;
     max-width: min(var(--file-line-width), calc(100% - 4em));
 }
 
-.stone-tablet .markdown-source-view.mod-cm6 .cm-sizer::before {
+:is(.stone-tablet .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.stone-tablet) .cm-sizer::before {
     content: "";
     position: absolute;
     top: -6em;
@@ -117,7 +117,7 @@ export default noteTheme(`
 }
 
 /* Eroded/chipped edge detail */
-.stone-tablet .markdown-source-view.mod-cm6 .cm-sizer::after {
+:is(.stone-tablet .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.stone-tablet) .cm-sizer::after {
     content: "";
     position: absolute;
     top: -5.5em;
@@ -134,34 +134,34 @@ export default noteTheme(`
    FRONTMATTER PROPERTIES
    ══════════════════════════════════════════ */
 
-.stone-tablet .markdown-source-view.mod-cm6 .metadata-properties {
+:is(.stone-tablet .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.stone-tablet) .metadata-properties {
     font-family: 'Cormorant', serif;
     color: var(--stone-chisel);
     text-shadow: 1px 1px 0 var(--stone-shadow);
 }
 
-.stone-tablet .markdown-source-view.mod-cm6 .metadata-properties-heading,
-.stone-tablet .markdown-source-view.mod-cm6 .metadata-properties-title {
+:is(.stone-tablet .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.stone-tablet) .metadata-properties-heading,
+:is(.stone-tablet .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.stone-tablet) .metadata-properties-title {
     font-family: 'Cinzel', serif;
     color: var(--stone-light);
     letter-spacing: 0.1em;
     text-transform: uppercase;
 }
 
-.stone-tablet .markdown-source-view.mod-cm6 .metadata-property-key .metadata-property-key-input {
+:is(.stone-tablet .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.stone-tablet) .metadata-property-key .metadata-property-key-input {
     color: var(--stone-light);
     font-style: normal;
     letter-spacing: 0.05em;
 }
 
-.stone-tablet .markdown-source-view.mod-cm6 .metadata-property-value .metadata-input-text,
-.stone-tablet .markdown-source-view.mod-cm6 .metadata-property-value input,
-.stone-tablet .markdown-source-view.mod-cm6 .metadata-property-value select,
-.stone-tablet .markdown-source-view.mod-cm6 .metadata-property-value textarea {
+:is(.stone-tablet .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.stone-tablet) .metadata-property-value .metadata-input-text,
+:is(.stone-tablet .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.stone-tablet) .metadata-property-value input,
+:is(.stone-tablet .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.stone-tablet) .metadata-property-value select,
+:is(.stone-tablet .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.stone-tablet) .metadata-property-value textarea {
     color: var(--stone-chisel);
 }
 
-.stone-tablet .markdown-source-view.mod-cm6 .metadata-add-button {
+:is(.stone-tablet .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.stone-tablet) .metadata-add-button {
     color: var(--stone-light);
     opacity: 0.4;
 }
@@ -170,9 +170,9 @@ export default noteTheme(`
    TYPOGRAPHY
    ══════════════════════════════════════════ */
 
-.stone-tablet .markdown-source-view h1,
-.stone-tablet .markdown-source-view h2,
-.stone-tablet .markdown-source-view h3 {
+:is(.stone-tablet .markdown-source-view, .markdown-source-view.stone-tablet) h1,
+:is(.stone-tablet .markdown-source-view, .markdown-source-view.stone-tablet) h2,
+:is(.stone-tablet .markdown-source-view, .markdown-source-view.stone-tablet) h3 {
     font-family: 'Cinzel', serif;
     font-weight: 700;
     color: var(--stone-chisel-bold);
@@ -185,11 +185,11 @@ export default noteTheme(`
         -1px -1px 0 rgba(200, 200, 195, 0.1);
 }
 
-.stone-tablet .markdown-source-view h1 { font-size: 1.8em; }
-.stone-tablet .markdown-source-view h2 { font-size: 1.5em; letter-spacing: 0.12em; }
-.stone-tablet .markdown-source-view h3 { font-size: 1.2em; letter-spacing: 0.1em; }
+:is(.stone-tablet .markdown-source-view, .markdown-source-view.stone-tablet) h1 { font-size: 1.8em; }
+:is(.stone-tablet .markdown-source-view, .markdown-source-view.stone-tablet) h2 { font-size: 1.5em; letter-spacing: 0.12em; }
+:is(.stone-tablet .markdown-source-view, .markdown-source-view.stone-tablet) h3 { font-size: 1.2em; letter-spacing: 0.1em; }
 
-.stone-tablet .markdown-source-view p {
+:is(.stone-tablet .markdown-source-view, .markdown-source-view.stone-tablet) p {
     font-size: 1.1em;
     line-height: 1.8;
     text-align: justify;
@@ -197,29 +197,29 @@ export default noteTheme(`
 }
 
 /* ── Links (subtle lighter stone) ── */
-.stone-tablet .markdown-source-view a,
-.stone-tablet .markdown-source-view .cm-hmd-internal-link {
+:is(.stone-tablet .markdown-source-view, .markdown-source-view.stone-tablet) a,
+:is(.stone-tablet .markdown-source-view, .markdown-source-view.stone-tablet) .cm-hmd-internal-link {
     color: var(--stone-light);
     text-decoration: none;
     border-bottom: 1px solid rgba(160, 160, 154, 0.3);
 }
 
-.stone-tablet .markdown-source-view strong,
-.stone-tablet .markdown-source-view .cm-strong {
+:is(.stone-tablet .markdown-source-view, .markdown-source-view.stone-tablet) strong,
+:is(.stone-tablet .markdown-source-view, .markdown-source-view.stone-tablet) .cm-strong {
     color: var(--stone-chisel-bold);
     text-shadow:
         2px 2px 0 var(--stone-shadow),
         -1px -1px 0 rgba(200, 200, 195, 0.12);
 }
 
-.stone-tablet .markdown-source-view em,
-.stone-tablet .markdown-source-view .cm-em {
+:is(.stone-tablet .markdown-source-view, .markdown-source-view.stone-tablet) em,
+:is(.stone-tablet .markdown-source-view, .markdown-source-view.stone-tablet) .cm-em {
     color: var(--stone-light);
     font-style: italic;
 }
 
 /* ── Horizontal rules as carved groove ── */
-.stone-tablet .markdown-source-view hr {
+:is(.stone-tablet .markdown-source-view, .markdown-source-view.stone-tablet) hr {
     border: none;
     height: 4px;
     background: linear-gradient(
@@ -236,11 +236,11 @@ export default noteTheme(`
 }
 
 /* ── Carved numeral numerals on h2 ── */
-.stone-tablet .markdown-source-view .HyperMD-header-2.cm-line {
+:is(.stone-tablet .markdown-source-view, .markdown-source-view.stone-tablet) .HyperMD-header-2.cm-line {
     position: relative;
 }
 
-.stone-tablet .markdown-source-view .HyperMD-header-2.cm-line.jsc-h2::before {
+:is(.stone-tablet .markdown-source-view, .markdown-source-view.stone-tablet) .HyperMD-header-2.cm-line.jsc-h2::before {
     content: var(--jsc-roman);
     position: absolute;
     left: 0;
@@ -258,7 +258,7 @@ export default noteTheme(`
 }
 
 /* ── Banner image fix ── */
-.stone-tablet .markdown-source-view.mod-cm6 .banner-image:not(:empty) {
+:is(.stone-tablet .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.stone-tablet) .banner-image:not(:empty) {
     z-index: 10;
     max-width: min(var(--file-line-width), calc(100% - 5em));
     margin: 25px auto;

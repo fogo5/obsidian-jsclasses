@@ -78,7 +78,10 @@ class ScriptHost {
 	private reported = new Set<string>();
 	private moduleCache = new Map<string, any>();
 	private loaded = false;
-	private styles = new Map<string, HTMLStyleElement>();
+	/** Each loaded script's CSS, by name */
+	private styles = new Map<string, string>();
+	/** Documents the CSS is added to: the app, plus editor iframes (canvas nodes) and popout windows */
+	private styleDocs = new Set<Document>([document]);
 	generation = 0;
 
 	constructor(private plugin: JsClassesPlugin) {}
@@ -132,13 +135,44 @@ class ScriptHost {
 	private injectStyle(name: string, cls: JsClass) {
 		const css = this.call(name, "css", () => (typeof cls.css === "function" ? cls.css() : cls.css));
 		if (!css) return;
-		const el = document.head.createEl("style", { attr: { id: `jsclasses-${name}` } });
-		el.textContent = css;
-		this.styles.set(name, el);
+		this.styles.set(name, css);
+		for (const doc of this.liveDocs()) this.addStyle(doc, name, css);
+	}
+
+	private addStyle(doc: Document, name: string, css: string) {
+		const id = `jsclasses-${name}`;
+		let el = doc.getElementById(id) as HTMLStyleElement | null;
+		if (!el) {
+			el = doc.createElement("style");
+			el.id = id;
+			doc.head.appendChild(el);
+		}
+		if (el.textContent !== css) el.textContent = css;
+	}
+
+	private liveDocs(): Document[] {
+		for (const doc of this.styleDocs) if (!doc.defaultView) this.styleDocs.delete(doc);
+		return [...this.styleDocs];
+	}
+
+	/**
+	 * Make sure a document has the loaded scripts' CSS. Obsidian copies the
+	 * app's styles into an editor iframe only when it creates it, so CSS added
+	 * later has to be added there too.
+	 */
+	ensureStylesIn(doc: Document) {
+		if (this.styleDocs.has(doc)) return;
+		this.styleDocs.add(doc);
+		for (const [name, css] of this.styles) this.addStyle(doc, name, css);
+	}
+
+	/** Names of the scripts that are currently loaded */
+	loadedNames(): string[] {
+		return [...this.modules.entries()].filter(([, m]) => m).map(([n]) => n);
 	}
 
 	removeStyles() {
-		for (const el of this.styles.values()) el.remove();
+		for (const doc of this.liveDocs()) for (const name of this.styles.keys()) doc.getElementById(`jsclasses-${name}`)?.remove();
 		this.styles.clear();
 	}
 
@@ -257,6 +291,7 @@ export default class JsClassesPlugin extends Plugin {
 							read: () => null,
 							write: () => {
 								plugin.tagLineElements(view, this.lineClasses);
+								if (view.dom.ownerDocument !== document) plugin.host.ensureStylesIn(view.dom.ownerDocument);
 								// like cssclasses: the script names go on the editor's view, also inside canvas nodes
 								const file = view.state.field(editorInfoField, false)?.file ?? null;
 								plugin.syncViewClasses(view.dom.closest<HTMLElement>(".markdown-source-view"), plugin.classesForFile(file));
@@ -303,7 +338,9 @@ export default class JsClassesPlugin extends Plugin {
 	}
 
 	async reload(announce = false) {
+		const wasLoaded = this.host.loadedNames();
 		await this.host.loadAll();
+		for (const name of wasLoaded) this.host.get(name);
 		this.memo.clear();
 		for (const state of this.open.values()) this.runCleanups(state);
 		this.open.clear();
@@ -469,7 +506,10 @@ export default class JsClassesPlugin extends Plugin {
 	/** Post-processors run before the section is in the page, so wait for it briefly. */
 	private classPreviewOnceAttached(el: HTMLElement, names: string[], tries = 0) {
 		const host = el.closest<HTMLElement>(".markdown-preview-view");
-		if (host) this.syncViewClasses(host, names);
+		if (host) {
+			this.syncViewClasses(host, names);
+			if (names.length && host.ownerDocument !== document) this.host.ensureStylesIn(host.ownerDocument);
+		}
 		else if (tries < 20) requestAnimationFrame(() => this.classPreviewOnceAttached(el, names, tries + 1));
 	}
 

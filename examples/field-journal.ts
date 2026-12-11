@@ -45,15 +45,15 @@ export default noteTheme(`
    ══════════════════════════════════════════ */
 
 /* Dark ink caret */
-.field-journal .markdown-source-view.mod-cm6 .cm-content,
-.field-journal .markdown-source-view.mod-cm6 .cm-scroller,
-.field-journal .markdown-source-view.mod-cm6 .cm-editor,
-.field-journal .markdown-source-view.mod-cm6 {
+:is(.field-journal .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.field-journal) .cm-content,
+:is(.field-journal .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.field-journal) .cm-scroller,
+:is(.field-journal .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.field-journal) .cm-editor,
+:is(.field-journal .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.field-journal) {
     caret-color: var(--fj-ink) !important;
 }
 
 /* Pencil cursor */
-.field-journal .markdown-source-view.mod-cm6 .cm-cursor {
+:is(.field-journal .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.field-journal) .cm-cursor {
     border-left: none !important;
     width: 6px;
     margin-left: -2px;
@@ -64,26 +64,26 @@ export default noteTheme(`
 }
 
 /* Transparent editor background */
-.field-journal .markdown-source-view.mod-cm6 .cm-editor {
+:is(.field-journal .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.field-journal) .cm-editor {
     background: transparent !important;
     position: relative;
     z-index: 1;
 }
 
 /* Font and text color */
-.field-journal .markdown-source-view.mod-cm6 .cm-scroller {
+:is(.field-journal .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.field-journal) .cm-scroller {
     font: normal normal normal 105%/1.8 'Patrick Hand', 'Comic Sans MS', cursive;
     color: var(--fj-ink) !important;
     padding: 2em 4em !important;
 }
 
 /* Main journal page shape */
-.field-journal .markdown-source-view.mod-cm6 .cm-sizer {
+:is(.field-journal .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.field-journal) .cm-sizer {
     position: relative;
     max-width: min(var(--file-line-width), calc(100% - 4em));
 }
 
-.field-journal .markdown-source-view.mod-cm6 .cm-sizer::before {
+:is(.field-journal .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.field-journal) .cm-sizer::before {
     content: "";
     position: absolute;
     top: -6em;
@@ -120,7 +120,7 @@ export default noteTheme(`
 }
 
 /* Spiral binding holes on the left */
-.field-journal .markdown-source-view.mod-cm6 .cm-sizer::after {
+:is(.field-journal .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.field-journal) .cm-sizer::after {
     content: "";
     position: absolute;
     top: -4em;
@@ -151,31 +151,31 @@ export default noteTheme(`
    FRONTMATTER PROPERTIES
    ══════════════════════════════════════════ */
 
-.field-journal .markdown-source-view.mod-cm6 .metadata-properties {
+:is(.field-journal .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.field-journal) .metadata-properties {
     font-family: 'Patrick Hand', cursive;
     color: var(--fj-ink);
 }
 
-.field-journal .markdown-source-view.mod-cm6 .metadata-properties-heading,
-.field-journal .markdown-source-view.mod-cm6 .metadata-properties-title {
+:is(.field-journal .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.field-journal) .metadata-properties-heading,
+:is(.field-journal .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.field-journal) .metadata-properties-title {
     font-family: 'Caveat', cursive;
     font-weight: 700;
     color: var(--fj-green);
 }
 
-.field-journal .markdown-source-view.mod-cm6 .metadata-property-key .metadata-property-key-input {
+:is(.field-journal .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.field-journal) .metadata-property-key .metadata-property-key-input {
     color: var(--fj-ink-light);
     font-style: italic;
 }
 
-.field-journal .markdown-source-view.mod-cm6 .metadata-property-value .metadata-input-text,
-.field-journal .markdown-source-view.mod-cm6 .metadata-property-value input,
-.field-journal .markdown-source-view.mod-cm6 .metadata-property-value select,
-.field-journal .markdown-source-view.mod-cm6 .metadata-property-value textarea {
+:is(.field-journal .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.field-journal) .metadata-property-value .metadata-input-text,
+:is(.field-journal .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.field-journal) .metadata-property-value input,
+:is(.field-journal .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.field-journal) .metadata-property-value select,
+:is(.field-journal .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.field-journal) .metadata-property-value textarea {
     color: var(--fj-ink);
 }
 
-.field-journal .markdown-source-view.mod-cm6 .metadata-add-button {
+:is(.field-journal .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.field-journal) .metadata-add-button {
     color: var(--fj-green);
     opacity: 0.5;
 }
@@ -184,9 +184,9 @@ export default noteTheme(`
    TYPOGRAPHY
    ══════════════════════════════════════════ */
 
-.field-journal .markdown-source-view h1,
-.field-journal .markdown-source-view h2,
-.field-journal .markdown-source-view h3 {
+:is(.field-journal .markdown-source-view, .markdown-source-view.field-journal) h1,
+:is(.field-journal .markdown-source-view, .markdown-source-view.field-journal) h2,
+:is(.field-journal .markdown-source-view, .markdown-source-view.field-journal) h3 {
     font-family: 'Caveat', cursive;
     font-weight: 700;
     color: var(--fj-ink);
@@ -197,11 +197,11 @@ export default noteTheme(`
     text-underline-offset: 4px;
 }
 
-.field-journal .markdown-source-view h1 { font-size: 2.2em; }
-.field-journal .markdown-source-view h2 { font-size: 1.8em; }
-.field-journal .markdown-source-view h3 { font-size: 1.5em; }
+:is(.field-journal .markdown-source-view, .markdown-source-view.field-journal) h1 { font-size: 2.2em; }
+:is(.field-journal .markdown-source-view, .markdown-source-view.field-journal) h2 { font-size: 1.8em; }
+:is(.field-journal .markdown-source-view, .markdown-source-view.field-journal) h3 { font-size: 1.5em; }
 
-.field-journal .markdown-source-view p {
+:is(.field-journal .markdown-source-view, .markdown-source-view.field-journal) p {
     font-size: 1.15em;
     line-height: 1.7;
     text-align: left;
@@ -209,24 +209,24 @@ export default noteTheme(`
 }
 
 /* ── Links (botanical green) ── */
-.field-journal .markdown-source-view a,
-.field-journal .markdown-source-view .cm-hmd-internal-link {
+:is(.field-journal .markdown-source-view, .markdown-source-view.field-journal) a,
+:is(.field-journal .markdown-source-view, .markdown-source-view.field-journal) .cm-hmd-internal-link {
     color: var(--fj-green);
     text-decoration-color: var(--fj-green-light);
 }
 
-.field-journal .markdown-source-view strong,
-.field-journal .markdown-source-view .cm-strong {
+:is(.field-journal .markdown-source-view, .markdown-source-view.field-journal) strong,
+:is(.field-journal .markdown-source-view, .markdown-source-view.field-journal) .cm-strong {
     color: var(--fj-ink-bold);
 }
 
-.field-journal .markdown-source-view em,
-.field-journal .markdown-source-view .cm-em {
+:is(.field-journal .markdown-source-view, .markdown-source-view.field-journal) em,
+:is(.field-journal .markdown-source-view, .markdown-source-view.field-journal) .cm-em {
     color: var(--fj-ink-light);
 }
 
 /* ── Horizontal rules as sketchy wavy lines ── */
-.field-journal .markdown-source-view hr {
+:is(.field-journal .markdown-source-view, .markdown-source-view.field-journal) hr {
     border: none;
     height: 8px;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='8' viewBox='0 0 200 8'%3E%3Cpath d='M0,4 Q10,1 20,4 Q30,7 40,4 Q50,1 60,4 Q70,7 80,4 Q90,1 100,4 Q110,7 120,4 Q130,1 140,4 Q150,7 160,4 Q170,1 180,4 Q190,7 200,4' fill='none' stroke='%23444' stroke-width='0.8' opacity='0.3'/%3E%3C/svg%3E");
@@ -236,11 +236,11 @@ export default noteTheme(`
 }
 
 /* ── Page number style numerals on h2 ── */
-.field-journal .markdown-source-view .HyperMD-header-2.cm-line {
+:is(.field-journal .markdown-source-view, .markdown-source-view.field-journal) .HyperMD-header-2.cm-line {
     position: relative;
 }
 
-.field-journal .markdown-source-view .HyperMD-header-2.cm-line.jsc-h2::after {
+:is(.field-journal .markdown-source-view, .markdown-source-view.field-journal) .HyperMD-header-2.cm-line.jsc-h2::after {
     content: "p. " var(--jsc-num);
     position: absolute;
     right: 0;
@@ -253,7 +253,7 @@ export default noteTheme(`
 }
 
 /* ── Banner image fix ── */
-.field-journal .markdown-source-view.mod-cm6 .banner-image:not(:empty) {
+:is(.field-journal .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.field-journal) .banner-image:not(:empty) {
     z-index: 10;
     max-width: min(var(--file-line-width), calc(100% - 5em));
     margin: 25px auto;

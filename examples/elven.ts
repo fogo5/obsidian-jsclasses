@@ -63,41 +63,41 @@ export default noteTheme(`
    ══════════════════════════════════════════ */
 
 /* Silver caret */
-.elven .markdown-source-view.mod-cm6 .cm-content,
-.elven .markdown-source-view.mod-cm6 .cm-scroller,
-.elven .markdown-source-view.mod-cm6 .cm-editor,
-.elven .markdown-source-view.mod-cm6 {
+:is(.elven .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.elven) .cm-content,
+:is(.elven .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.elven) .cm-scroller,
+:is(.elven .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.elven) .cm-editor,
+:is(.elven .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.elven) {
     caret-color: var(--elven-blue) !important;
 }
 
 /* Soft glowing cursor */
-.elven .markdown-source-view.mod-cm6 .cm-cursor {
+:is(.elven .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.elven) .cm-cursor {
     border-left: 2px solid var(--elven-silver) !important;
     box-shadow: 0 0 6px var(--elven-glow), 0 0 12px rgba(180, 200, 240, 0.15);
     width: 2px;
 }
 
 /* Transparent editor background */
-.elven .markdown-source-view.mod-cm6 .cm-editor {
+:is(.elven .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.elven) .cm-editor {
     background: transparent !important;
     position: relative;
     z-index: 1;
 }
 
 /* Font and text color */
-.elven .markdown-source-view.mod-cm6 .cm-scroller {
+:is(.elven .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.elven) .cm-scroller {
     font: normal normal normal 105%/1.85 'Cormorant Garamond', 'Palatino Linotype', serif;
     color: var(--elven-ink) !important;
     padding: 2em 4em !important;
 }
 
 /* Main elven manuscript shape */
-.elven .markdown-source-view.mod-cm6 .cm-sizer {
+:is(.elven .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.elven) .cm-sizer {
     position: relative;
     max-width: min(var(--file-line-width), calc(100% - 4em));
 }
 
-.elven .markdown-source-view.mod-cm6 .cm-sizer::before {
+:is(.elven .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.elven) .cm-sizer::before {
     content: "";
     position: absolute;
     top: -6em;
@@ -137,7 +137,7 @@ export default noteTheme(`
 }
 
 /* Subtle silver inner border */
-.elven .markdown-source-view.mod-cm6 .cm-sizer::after {
+:is(.elven .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.elven) .cm-sizer::after {
     content: "";
     position: absolute;
     top: -5em;
@@ -154,31 +154,31 @@ export default noteTheme(`
    FRONTMATTER PROPERTIES
    ══════════════════════════════════════════ */
 
-.elven .markdown-source-view.mod-cm6 .metadata-properties {
+:is(.elven .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.elven) .metadata-properties {
     font-family: 'Cormorant Garamond', serif;
     color: var(--elven-ink);
 }
 
-.elven .markdown-source-view.mod-cm6 .metadata-properties-heading,
-.elven .markdown-source-view.mod-cm6 .metadata-properties-title {
+:is(.elven .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.elven) .metadata-properties-heading,
+:is(.elven .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.elven) .metadata-properties-title {
     font-family: 'Great Vibes', cursive;
     color: var(--elven-blue);
     font-size: 1.2em;
 }
 
-.elven .markdown-source-view.mod-cm6 .metadata-property-key .metadata-property-key-input {
+:is(.elven .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.elven) .metadata-property-key .metadata-property-key-input {
     color: var(--elven-ink-light);
     font-style: italic;
 }
 
-.elven .markdown-source-view.mod-cm6 .metadata-property-value .metadata-input-text,
-.elven .markdown-source-view.mod-cm6 .metadata-property-value input,
-.elven .markdown-source-view.mod-cm6 .metadata-property-value select,
-.elven .markdown-source-view.mod-cm6 .metadata-property-value textarea {
+:is(.elven .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.elven) .metadata-property-value .metadata-input-text,
+:is(.elven .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.elven) .metadata-property-value input,
+:is(.elven .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.elven) .metadata-property-value select,
+:is(.elven .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.elven) .metadata-property-value textarea {
     color: var(--elven-ink);
 }
 
-.elven .markdown-source-view.mod-cm6 .metadata-add-button {
+:is(.elven .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.elven) .metadata-add-button {
     color: var(--elven-blue);
     opacity: 0.4;
 }
@@ -187,9 +187,9 @@ export default noteTheme(`
    TYPOGRAPHY
    ══════════════════════════════════════════ */
 
-.elven .markdown-source-view h1,
-.elven .markdown-source-view h2,
-.elven .markdown-source-view h3 {
+:is(.elven .markdown-source-view, .markdown-source-view.elven) h1,
+:is(.elven .markdown-source-view, .markdown-source-view.elven) h2,
+:is(.elven .markdown-source-view, .markdown-source-view.elven) h3 {
     font-family: 'Great Vibes', cursive;
     color: var(--elven-ink);
     text-align: center;
@@ -197,11 +197,11 @@ export default noteTheme(`
     text-shadow: 0 0 15px var(--elven-glow);
 }
 
-.elven .markdown-source-view h1 { font-size: 2.8em; font-weight: normal; }
-.elven .markdown-source-view h2 { font-size: 2.2em; font-weight: normal; }
-.elven .markdown-source-view h3 { font-size: 1.8em; font-weight: normal; }
+:is(.elven .markdown-source-view, .markdown-source-view.elven) h1 { font-size: 2.8em; font-weight: normal; }
+:is(.elven .markdown-source-view, .markdown-source-view.elven) h2 { font-size: 2.2em; font-weight: normal; }
+:is(.elven .markdown-source-view, .markdown-source-view.elven) h3 { font-size: 1.8em; font-weight: normal; }
 
-.elven .markdown-source-view p {
+:is(.elven .markdown-source-view, .markdown-source-view.elven) p {
     font-size: 1.15em;
     line-height: 1.8;
     text-align: justify;
@@ -209,21 +209,21 @@ export default noteTheme(`
 }
 
 /* ── Links (soft blue glow) ── */
-.elven .markdown-source-view a,
-.elven .markdown-source-view .cm-hmd-internal-link {
+:is(.elven .markdown-source-view, .markdown-source-view.elven) a,
+:is(.elven .markdown-source-view, .markdown-source-view.elven) .cm-hmd-internal-link {
     color: var(--elven-blue);
     text-decoration-color: rgba(96, 128, 192, 0.3);
     text-shadow: 0 0 6px rgba(96, 128, 192, 0.15);
 }
 
-.elven .markdown-source-view strong,
-.elven .markdown-source-view .cm-strong {
+:is(.elven .markdown-source-view, .markdown-source-view.elven) strong,
+:is(.elven .markdown-source-view, .markdown-source-view.elven) .cm-strong {
     color: var(--elven-ink-bold);
     text-shadow: 0 0 8px var(--elven-glow);
 }
 
-.elven .markdown-source-view em,
-.elven .markdown-source-view .cm-em {
+:is(.elven .markdown-source-view, .markdown-source-view.elven) em,
+:is(.elven .markdown-source-view, .markdown-source-view.elven) .cm-em {
     color: var(--elven-ink-light);
 }
 
@@ -233,7 +233,7 @@ export default noteTheme(`
     50% { opacity: 0.8; }
 }
 
-.elven .markdown-source-view hr {
+:is(.elven .markdown-source-view, .markdown-source-view.elven) hr {
     border: none;
     height: 24px;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='24' viewBox='0 0 300 24'%3E%3Cpath d='M120,12 Q130,4 140,12 Q145,16 150,12 Q155,8 160,12 Q170,20 180,12' fill='none' stroke='%23c0c8d8' stroke-width='1'/%3E%3Cellipse cx='110' cy='12' rx='10' ry='5' fill='none' stroke='%23c0c8d8' stroke-width='0.5' transform='rotate(-30 110 12)'/%3E%3Cellipse cx='190' cy='12' rx='10' ry='5' fill='none' stroke='%23c0c8d8' stroke-width='0.5' transform='rotate(30 190 12)'/%3E%3Cellipse cx='95' cy='14' rx='8' ry='4' fill='none' stroke='%23c0c8d8' stroke-width='0.5' transform='rotate(-40 95 14)'/%3E%3Cellipse cx='205' cy='14' rx='8' ry='4' fill='none' stroke='%23c0c8d8' stroke-width='0.5' transform='rotate(40 205 14)'/%3E%3Ccircle cx='150' cy='12' r='2' fill='%23c0c8d8' opacity='0.5'/%3E%3C/svg%3E");
@@ -245,11 +245,11 @@ export default noteTheme(`
 }
 
 /* ── Flowing script numerals on h2 ── */
-.elven .markdown-source-view .HyperMD-header-2.cm-line {
+:is(.elven .markdown-source-view, .markdown-source-view.elven) .HyperMD-header-2.cm-line {
     position: relative;
 }
 
-.elven .markdown-source-view .HyperMD-header-2.cm-line.jsc-h2::before {
+:is(.elven .markdown-source-view, .markdown-source-view.elven) .HyperMD-header-2.cm-line.jsc-h2::before {
     content: var(--jsc-roman);
     position: absolute;
     left: 0;
@@ -265,7 +265,7 @@ export default noteTheme(`
 }
 
 /* ── Banner image fix ── */
-.elven .markdown-source-view.mod-cm6 .banner-image:not(:empty) {
+:is(.elven .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.elven) .banner-image:not(:empty) {
     z-index: 10;
     max-width: min(var(--file-line-width), calc(100% - 5em));
     margin: 25px auto;

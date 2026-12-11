@@ -52,40 +52,40 @@ export default noteTheme(`
    ══════════════════════════════════════════ */
 
 /* Sepia caret */
-.cartographer .markdown-source-view.mod-cm6 .cm-content,
-.cartographer .markdown-source-view.mod-cm6 .cm-scroller,
-.cartographer .markdown-source-view.mod-cm6 .cm-editor,
-.cartographer .markdown-source-view.mod-cm6 {
+:is(.cartographer .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.cartographer) .cm-content,
+:is(.cartographer .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.cartographer) .cm-scroller,
+:is(.cartographer .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.cartographer) .cm-editor,
+:is(.cartographer .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.cartographer) {
     caret-color: var(--cart-ink) !important;
 }
 
 /* Thin pen cursor */
-.cartographer .markdown-source-view.mod-cm6 .cm-cursor {
+:is(.cartographer .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.cartographer) .cm-cursor {
     border-left: 1.5px solid var(--cart-ink) !important;
     width: 2px;
 }
 
 /* Transparent editor background */
-.cartographer .markdown-source-view.mod-cm6 .cm-editor {
+:is(.cartographer .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.cartographer) .cm-editor {
     background: transparent !important;
     position: relative;
     z-index: 1;
 }
 
 /* Font and text color */
-.cartographer .markdown-source-view.mod-cm6 .cm-scroller {
+:is(.cartographer .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.cartographer) .cm-scroller {
     font: normal normal normal 100%/1.7 'Sorts Mill Goudy', 'Palatino Linotype', serif;
     color: var(--cart-ink) !important;
     padding: 2em 4em !important;
 }
 
 /* Main map-paper shape */
-.cartographer .markdown-source-view.mod-cm6 .cm-sizer {
+:is(.cartographer .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.cartographer) .cm-sizer {
     position: relative;
     max-width: min(var(--file-line-width), calc(100% - 4em));
 }
 
-.cartographer .markdown-source-view.mod-cm6 .cm-sizer::before {
+:is(.cartographer .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.cartographer) .cm-sizer::before {
     content: "";
     position: absolute;
     top: -6em;
@@ -125,7 +125,7 @@ export default noteTheme(`
 }
 
 /* Pin/tack at the top */
-.cartographer .markdown-source-view.mod-cm6 .cm-sizer::after {
+:is(.cartographer .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.cartographer) .cm-sizer::after {
     content: "";
     position: absolute;
     top: -5.5em;
@@ -147,30 +147,30 @@ export default noteTheme(`
    FRONTMATTER PROPERTIES
    ══════════════════════════════════════════ */
 
-.cartographer .markdown-source-view.mod-cm6 .metadata-properties {
+:is(.cartographer .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.cartographer) .metadata-properties {
     font-family: 'Sorts Mill Goudy', serif;
     color: var(--cart-ink);
 }
 
-.cartographer .markdown-source-view.mod-cm6 .metadata-properties-heading,
-.cartographer .markdown-source-view.mod-cm6 .metadata-properties-title {
+:is(.cartographer .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.cartographer) .metadata-properties-heading,
+:is(.cartographer .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.cartographer) .metadata-properties-title {
     font-family: 'Almendra', serif;
     color: var(--cart-border);
 }
 
-.cartographer .markdown-source-view.mod-cm6 .metadata-property-key .metadata-property-key-input {
+:is(.cartographer .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.cartographer) .metadata-property-key .metadata-property-key-input {
     color: var(--cart-ink-light);
     font-style: italic;
 }
 
-.cartographer .markdown-source-view.mod-cm6 .metadata-property-value .metadata-input-text,
-.cartographer .markdown-source-view.mod-cm6 .metadata-property-value input,
-.cartographer .markdown-source-view.mod-cm6 .metadata-property-value select,
-.cartographer .markdown-source-view.mod-cm6 .metadata-property-value textarea {
+:is(.cartographer .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.cartographer) .metadata-property-value .metadata-input-text,
+:is(.cartographer .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.cartographer) .metadata-property-value input,
+:is(.cartographer .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.cartographer) .metadata-property-value select,
+:is(.cartographer .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.cartographer) .metadata-property-value textarea {
     color: var(--cart-ink);
 }
 
-.cartographer .markdown-source-view.mod-cm6 .metadata-add-button {
+:is(.cartographer .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.cartographer) .metadata-add-button {
     color: var(--cart-border);
     opacity: 0.5;
 }
@@ -179,9 +179,9 @@ export default noteTheme(`
    TYPOGRAPHY
    ══════════════════════════════════════════ */
 
-.cartographer .markdown-source-view h1,
-.cartographer .markdown-source-view h2,
-.cartographer .markdown-source-view h3 {
+:is(.cartographer .markdown-source-view, .markdown-source-view.cartographer) h1,
+:is(.cartographer .markdown-source-view, .markdown-source-view.cartographer) h2,
+:is(.cartographer .markdown-source-view, .markdown-source-view.cartographer) h3 {
     font-family: 'Almendra', serif;
     color: var(--cart-ink);
     text-align: left;
@@ -190,11 +190,11 @@ export default noteTheme(`
     padding-bottom: 0.2em;
 }
 
-.cartographer .markdown-source-view h1 { font-size: 2em; }
-.cartographer .markdown-source-view h2 { font-size: 1.6em; }
-.cartographer .markdown-source-view h3 { font-size: 1.3em; }
+:is(.cartographer .markdown-source-view, .markdown-source-view.cartographer) h1 { font-size: 2em; }
+:is(.cartographer .markdown-source-view, .markdown-source-view.cartographer) h2 { font-size: 1.6em; }
+:is(.cartographer .markdown-source-view, .markdown-source-view.cartographer) h3 { font-size: 1.3em; }
 
-.cartographer .markdown-source-view p {
+:is(.cartographer .markdown-source-view, .markdown-source-view.cartographer) p {
     font-size: 1.15em;
     line-height: 1.65;
     text-align: left;
@@ -202,25 +202,25 @@ export default noteTheme(`
 }
 
 /* ── Links (water/ocean blue-teal) ── */
-.cartographer .markdown-source-view a,
-.cartographer .markdown-source-view .cm-hmd-internal-link {
+:is(.cartographer .markdown-source-view, .markdown-source-view.cartographer) a,
+:is(.cartographer .markdown-source-view, .markdown-source-view.cartographer) .cm-hmd-internal-link {
     color: var(--cart-water);
     text-decoration-style: dashed;
     text-decoration-color: rgba(42, 110, 110, 0.4);
 }
 
-.cartographer .markdown-source-view strong,
-.cartographer .markdown-source-view .cm-strong {
+:is(.cartographer .markdown-source-view, .markdown-source-view.cartographer) strong,
+:is(.cartographer .markdown-source-view, .markdown-source-view.cartographer) .cm-strong {
     color: var(--cart-ink-bold);
 }
 
-.cartographer .markdown-source-view em,
-.cartographer .markdown-source-view .cm-em {
+:is(.cartographer .markdown-source-view, .markdown-source-view.cartographer) em,
+:is(.cartographer .markdown-source-view, .markdown-source-view.cartographer) .cm-em {
     color: var(--cart-ink-light);
 }
 
 /* ── Horizontal rules as dashed survey lines ── */
-.cartographer .markdown-source-view hr {
+:is(.cartographer .markdown-source-view, .markdown-source-view.cartographer) hr {
     border: none;
     border-top: 1.5px dashed var(--cart-border);
     margin: 1.5em 2em;
@@ -228,11 +228,11 @@ export default noteTheme(`
 }
 
 /* ── Coordinate-style numerals on h2 ── */
-.cartographer .markdown-source-view .HyperMD-header-2.cm-line {
+:is(.cartographer .markdown-source-view, .markdown-source-view.cartographer) .HyperMD-header-2.cm-line {
     position: relative;
 }
 
-.cartographer .markdown-source-view .HyperMD-header-2.cm-line.jsc-h2::before {
+:is(.cartographer .markdown-source-view, .markdown-source-view.cartographer) .HyperMD-header-2.cm-line.jsc-h2::before {
     content: "§" var(--jsc-num);
     position: absolute;
     right: 0;
@@ -245,7 +245,7 @@ export default noteTheme(`
 }
 
 /* ── Banner image fix ── */
-.cartographer .markdown-source-view.mod-cm6 .banner-image:not(:empty) {
+:is(.cartographer .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.cartographer) .banner-image:not(:empty) {
     z-index: 10;
     max-width: min(var(--file-line-width), calc(100% - 5em));
     margin: 25px auto;

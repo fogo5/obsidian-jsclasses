@@ -45,15 +45,15 @@ export default noteTheme(`
    ══════════════════════════════════════════ */
 
 /* Dark ink caret */
-.decree .markdown-source-view.mod-cm6 .cm-content,
-.decree .markdown-source-view.mod-cm6 .cm-scroller,
-.decree .markdown-source-view.mod-cm6 .cm-editor,
-.decree .markdown-source-view.mod-cm6 {
+:is(.decree .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.decree) .cm-content,
+:is(.decree .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.decree) .cm-scroller,
+:is(.decree .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.decree) .cm-editor,
+:is(.decree .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.decree) {
     caret-color: var(--decree-ink) !important;
 }
 
 /* Gold-nibbed cursor */
-.decree .markdown-source-view.mod-cm6 .cm-cursor {
+:is(.decree .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.decree) .cm-cursor {
     border-left: none !important;
     width: 8px;
     margin-left: -3px;
@@ -64,27 +64,27 @@ export default noteTheme(`
 }
 
 /* Transparent editor background */
-.decree .markdown-source-view.mod-cm6 .cm-editor {
+:is(.decree .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.decree) .cm-editor {
     background: transparent !important;
     position: relative;
     z-index: 1;
 }
 
 /* Font and text color */
-.decree .markdown-source-view.mod-cm6 .cm-scroller {
+:is(.decree .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.decree) .cm-scroller {
     font: normal normal normal 105%/1.8 'Cormorant Garamond', 'Palatino Linotype', serif;
     color: var(--decree-ink) !important;
     padding: 2em 4em !important;
 }
 
 /* Main decree page shape */
-.decree .markdown-source-view.mod-cm6 .cm-sizer {
+:is(.decree .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.decree) .cm-sizer {
     position: relative;
     max-width: min(var(--file-line-width), calc(100% - 4em));
     margin-top: 5.0em;
 }
 
-.decree .markdown-source-view.mod-cm6 .cm-sizer::before {
+:is(.decree .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.decree) .cm-sizer::before {
     content: "";
     position: absolute;
     top: -6em;
@@ -115,7 +115,7 @@ export default noteTheme(`
 }
 
 /* Wax seal decoration near the top */
-.decree .markdown-source-view.mod-cm6 .cm-sizer::after {
+:is(.decree .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.decree) .cm-sizer::after {
     content: "";
     position: absolute;
     top: -3.5em;
@@ -136,30 +136,30 @@ export default noteTheme(`
    FRONTMATTER PROPERTIES
    ══════════════════════════════════════════ */
 
-.decree .markdown-source-view.mod-cm6 .metadata-properties {
+:is(.decree .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.decree) .metadata-properties {
     font-family: 'Cormorant Garamond', serif;
     color: var(--decree-ink);
 }
 
-.decree .markdown-source-view.mod-cm6 .metadata-properties-heading,
-.decree .markdown-source-view.mod-cm6 .metadata-properties-title {
+:is(.decree .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.decree) .metadata-properties-heading,
+:is(.decree .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.decree) .metadata-properties-title {
     font-family: 'UnifrakturMaguntia', cursive;
     color: var(--decree-gold);
 }
 
-.decree .markdown-source-view.mod-cm6 .metadata-property-key .metadata-property-key-input {
+:is(.decree .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.decree) .metadata-property-key .metadata-property-key-input {
     color: var(--decree-ink-light);
     font-style: italic;
 }
 
-.decree .markdown-source-view.mod-cm6 .metadata-property-value .metadata-input-text,
-.decree .markdown-source-view.mod-cm6 .metadata-property-value input,
-.decree .markdown-source-view.mod-cm6 .metadata-property-value select,
-.decree .markdown-source-view.mod-cm6 .metadata-property-value textarea {
+:is(.decree .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.decree) .metadata-property-value .metadata-input-text,
+:is(.decree .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.decree) .metadata-property-value input,
+:is(.decree .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.decree) .metadata-property-value select,
+:is(.decree .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.decree) .metadata-property-value textarea {
     color: var(--decree-ink);
 }
 
-.decree .markdown-source-view.mod-cm6 .metadata-add-button {
+:is(.decree .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.decree) .metadata-add-button {
     color: var(--decree-gold);
     opacity: 0.5;
 }
@@ -168,20 +168,20 @@ export default noteTheme(`
    TYPOGRAPHY
    ══════════════════════════════════════════ */
 
-.decree .markdown-source-view h1,
-.decree .markdown-source-view h2,
-.decree .markdown-source-view h3 {
+:is(.decree .markdown-source-view, .markdown-source-view.decree) h1,
+:is(.decree .markdown-source-view, .markdown-source-view.decree) h2,
+:is(.decree .markdown-source-view, .markdown-source-view.decree) h3 {
     font-family: 'UnifrakturMaguntia', cursive;
     color: var(--decree-ink);
     text-align: center;
     margin: 0.6em 0;
 }
 
-.decree .markdown-source-view h1 { font-size: 2.2em; }
-.decree .markdown-source-view h2 { font-size: 1.7em; }
-.decree .markdown-source-view h3 { font-size: 1.4em; }
+:is(.decree .markdown-source-view, .markdown-source-view.decree) h1 { font-size: 2.2em; }
+:is(.decree .markdown-source-view, .markdown-source-view.decree) h2 { font-size: 1.7em; }
+:is(.decree .markdown-source-view, .markdown-source-view.decree) h3 { font-size: 1.4em; }
 
-.decree .markdown-source-view p {
+:is(.decree .markdown-source-view, .markdown-source-view.decree) p {
     font-size: 1.2em;
     line-height: 1.75;
     text-align: justify;
@@ -189,24 +189,24 @@ export default noteTheme(`
 }
 
 /* ── Links & emphasis ── */
-.decree .markdown-source-view a,
-.decree .markdown-source-view .cm-hmd-internal-link {
+:is(.decree .markdown-source-view, .markdown-source-view.decree) a,
+:is(.decree .markdown-source-view, .markdown-source-view.decree) .cm-hmd-internal-link {
     color: var(--decree-red);
     text-decoration-color: rgba(139, 26, 26, 0.3);
 }
 
-.decree .markdown-source-view strong,
-.decree .markdown-source-view .cm-strong {
+:is(.decree .markdown-source-view, .markdown-source-view.decree) strong,
+:is(.decree .markdown-source-view, .markdown-source-view.decree) .cm-strong {
     color: var(--decree-ink-bold);
 }
 
-.decree .markdown-source-view em,
-.decree .markdown-source-view .cm-em {
+:is(.decree .markdown-source-view, .markdown-source-view.decree) em,
+:is(.decree .markdown-source-view, .markdown-source-view.decree) .cm-em {
     color: var(--decree-ink-light);
 }
 
 /* ── Horizontal rules as ornate flourish ── */
-.decree .markdown-source-view hr {
+:is(.decree .markdown-source-view, .markdown-source-view.decree) hr {
     border: none;
     height: 20px;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='20' viewBox='0 0 300 20'%3E%3Cpath d='M0,10 C30,4 60,16 90,10 C120,4 150,16 150,10 C150,4 180,16 210,10 C240,4 270,16 300,10' fill='none' stroke='%23b8952a' stroke-width='1' opacity='0.5'/%3E%3Ccircle cx='150' cy='10' r='4' fill='%23b8952a' opacity='0.4'/%3E%3C/svg%3E");
@@ -217,11 +217,11 @@ export default noteTheme(`
 }
 
 /* ── Decorative numerals on h2 ── */
-.decree .markdown-source-view .HyperMD-header-2.cm-line {
+:is(.decree .markdown-source-view, .markdown-source-view.decree) .HyperMD-header-2.cm-line {
     position: relative;
 }
 
-.decree .markdown-source-view .HyperMD-header-2.cm-line.jsc-h2::before {
+:is(.decree .markdown-source-view, .markdown-source-view.decree) .HyperMD-header-2.cm-line.jsc-h2::before {
     content: var(--jsc-roman);
     position: absolute;
     left: 0;
@@ -236,7 +236,7 @@ export default noteTheme(`
 }
 
 /* ── Banner image fix ── */
-.decree .markdown-source-view.mod-cm6 .banner-image:not(:empty) {
+:is(.decree .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.decree) .banner-image:not(:empty) {
     z-index: 10;
     max-width: min(var(--file-line-width), calc(100% - 5em));
     margin: 25px auto;

@@ -43,41 +43,41 @@ export default noteTheme(`
    ══════════════════════════════════════════ */
 
 /* Gold caret */
-.grimoire .markdown-source-view.mod-cm6 .cm-content,
-.grimoire .markdown-source-view.mod-cm6 .cm-scroller,
-.grimoire .markdown-source-view.mod-cm6 .cm-editor,
-.grimoire .markdown-source-view.mod-cm6 {
+:is(.grimoire .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.grimoire) .cm-content,
+:is(.grimoire .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.grimoire) .cm-scroller,
+:is(.grimoire .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.grimoire) .cm-editor,
+:is(.grimoire .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.grimoire) {
     caret-color: var(--grim-gold) !important;
 }
 
 /* Glowing magical cursor */
-.grimoire .markdown-source-view.mod-cm6 .cm-cursor {
+:is(.grimoire .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.grimoire) .cm-cursor {
     border-left: 2px solid var(--grim-gold) !important;
     box-shadow: 0 0 8px var(--grim-gold), 0 0 16px var(--grim-glow);
     width: 2px;
 }
 
 /* Transparent editor background */
-.grimoire .markdown-source-view.mod-cm6 .cm-editor {
+:is(.grimoire .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.grimoire) .cm-editor {
     background: transparent !important;
     position: relative;
     z-index: 1;
 }
 
 /* Font and text color */
-.grimoire .markdown-source-view.mod-cm6 .cm-scroller {
+:is(.grimoire .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.grimoire) .cm-scroller {
     font: normal normal normal 100%/1.75 'Spectral', Georgia, serif;
     color: var(--grim-ink) !important;
     padding: 2em 4em !important;
 }
 
 /* Main grimoire page shape */
-.grimoire .markdown-source-view.mod-cm6 .cm-sizer {
+:is(.grimoire .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.grimoire) .cm-sizer {
     position: relative;
     max-width: min(var(--file-line-width), calc(100% - 4em));
 }
 
-.grimoire .markdown-source-view.mod-cm6 .cm-sizer::before {
+:is(.grimoire .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.grimoire) .cm-sizer::before {
     content: "";
     position: absolute;
     top: -6em;
@@ -106,7 +106,7 @@ export default noteTheme(`
 }
 
 /* Spine binding marks on left */
-.grimoire .markdown-source-view.mod-cm6 .cm-sizer::after {
+:is(.grimoire .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.grimoire) .cm-sizer::after {
     content: "";
     position: absolute;
     top: -4em;
@@ -129,30 +129,30 @@ export default noteTheme(`
    FRONTMATTER PROPERTIES
    ══════════════════════════════════════════ */
 
-.grimoire .markdown-source-view.mod-cm6 .metadata-properties {
+:is(.grimoire .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.grimoire) .metadata-properties {
     font-family: 'Spectral', serif;
     color: var(--grim-ink);
 }
 
-.grimoire .markdown-source-view.mod-cm6 .metadata-properties-heading,
-.grimoire .markdown-source-view.mod-cm6 .metadata-properties-title {
+:is(.grimoire .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.grimoire) .metadata-properties-heading,
+:is(.grimoire .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.grimoire) .metadata-properties-title {
     font-family: 'Cinzel Decorative', serif;
     color: var(--grim-gold-dim);
 }
 
-.grimoire .markdown-source-view.mod-cm6 .metadata-property-key .metadata-property-key-input {
+:is(.grimoire .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.grimoire) .metadata-property-key .metadata-property-key-input {
     color: var(--grim-purple);
     font-style: italic;
 }
 
-.grimoire .markdown-source-view.mod-cm6 .metadata-property-value .metadata-input-text,
-.grimoire .markdown-source-view.mod-cm6 .metadata-property-value input,
-.grimoire .markdown-source-view.mod-cm6 .metadata-property-value select,
-.grimoire .markdown-source-view.mod-cm6 .metadata-property-value textarea {
+:is(.grimoire .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.grimoire) .metadata-property-value .metadata-input-text,
+:is(.grimoire .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.grimoire) .metadata-property-value input,
+:is(.grimoire .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.grimoire) .metadata-property-value select,
+:is(.grimoire .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.grimoire) .metadata-property-value textarea {
     color: var(--grim-ink);
 }
 
-.grimoire .markdown-source-view.mod-cm6 .metadata-add-button {
+:is(.grimoire .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.grimoire) .metadata-add-button {
     color: var(--grim-gold-dim);
     opacity: 0.5;
 }
@@ -161,9 +161,9 @@ export default noteTheme(`
    TYPOGRAPHY
    ══════════════════════════════════════════ */
 
-.grimoire .markdown-source-view h1,
-.grimoire .markdown-source-view h2,
-.grimoire .markdown-source-view h3 {
+:is(.grimoire .markdown-source-view, .markdown-source-view.grimoire) h1,
+:is(.grimoire .markdown-source-view, .markdown-source-view.grimoire) h2,
+:is(.grimoire .markdown-source-view, .markdown-source-view.grimoire) h3 {
     font-family: 'Cinzel Decorative', serif;
     color: var(--grim-gold);
     text-align: center;
@@ -171,11 +171,11 @@ export default noteTheme(`
     text-shadow: 0 0 20px var(--grim-glow), 0 0 40px rgba(147, 112, 219, 0.1);
 }
 
-.grimoire .markdown-source-view h1 { font-size: 2em; }
-.grimoire .markdown-source-view h2 { font-size: 1.6em; }
-.grimoire .markdown-source-view h3 { font-size: 1.3em; }
+:is(.grimoire .markdown-source-view, .markdown-source-view.grimoire) h1 { font-size: 2em; }
+:is(.grimoire .markdown-source-view, .markdown-source-view.grimoire) h2 { font-size: 1.6em; }
+:is(.grimoire .markdown-source-view, .markdown-source-view.grimoire) h3 { font-size: 1.3em; }
 
-.grimoire .markdown-source-view p {
+:is(.grimoire .markdown-source-view, .markdown-source-view.grimoire) p {
     font-size: 1.15em;
     line-height: 1.7;
     text-align: justify;
@@ -183,21 +183,21 @@ export default noteTheme(`
 }
 
 /* ── Links & emphasis ── */
-.grimoire .markdown-source-view a,
-.grimoire .markdown-source-view .cm-hmd-internal-link {
+:is(.grimoire .markdown-source-view, .markdown-source-view.grimoire) a,
+:is(.grimoire .markdown-source-view, .markdown-source-view.grimoire) .cm-hmd-internal-link {
     color: var(--grim-purple);
     text-decoration-color: rgba(123, 94, 167, 0.4);
     text-shadow: 0 0 8px rgba(123, 94, 167, 0.2);
 }
 
-.grimoire .markdown-source-view strong,
-.grimoire .markdown-source-view .cm-strong {
+:is(.grimoire .markdown-source-view, .markdown-source-view.grimoire) strong,
+:is(.grimoire .markdown-source-view, .markdown-source-view.grimoire) .cm-strong {
     color: var(--grim-ink-bold);
     text-shadow: 0 0 6px rgba(232, 196, 74, 0.15);
 }
 
-.grimoire .markdown-source-view em,
-.grimoire .markdown-source-view .cm-em {
+:is(.grimoire .markdown-source-view, .markdown-source-view.grimoire) em,
+:is(.grimoire .markdown-source-view, .markdown-source-view.grimoire) .cm-em {
     color: #c4a882;
     font-style: italic;
 }
@@ -208,7 +208,7 @@ export default noteTheme(`
     50% { opacity: 1; box-shadow: 0 0 16px var(--grim-glow), 0 0 30px rgba(147, 112, 219, 0.15); }
 }
 
-.grimoire .markdown-source-view hr {
+:is(.grimoire .markdown-source-view, .markdown-source-view.grimoire) hr {
     border: none;
     height: 1px;
     background: linear-gradient(
@@ -224,11 +224,11 @@ export default noteTheme(`
 }
 
 /* ── Arcane chapter glyphs on h2 ── */
-.grimoire .markdown-source-view .HyperMD-header-2.cm-line {
+:is(.grimoire .markdown-source-view, .markdown-source-view.grimoire) .HyperMD-header-2.cm-line {
     position: relative;
 }
 
-.grimoire .markdown-source-view .HyperMD-header-2.cm-line.jsc-h2::before {
+:is(.grimoire .markdown-source-view, .markdown-source-view.grimoire) .HyperMD-header-2.cm-line.jsc-h2::before {
     content: var(--jsc-roman);
     position: absolute;
     left: 0;
@@ -244,7 +244,7 @@ export default noteTheme(`
 }
 
 /* ── Banner image fix ── */
-.grimoire .markdown-source-view.mod-cm6 .banner-image:not(:empty) {
+:is(.grimoire .markdown-source-view.mod-cm6, .markdown-source-view.mod-cm6.grimoire) .banner-image:not(:empty) {
     z-index: 10;
     max-width: min(var(--file-line-width), calc(100% - 5em));
     margin: 25px auto;
