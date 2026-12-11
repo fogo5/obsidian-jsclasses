@@ -1,0 +1,22 @@
+{
+  "name": "obsidian-jsclasses",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "node build.mjs",
+    "build": "node build.mjs --prod",
+    "typecheck": "tsc && tsc -p examples",
+    "deploy": "node build.mjs --prod --install"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.43.13",
+    "esbuild": "^0.28.2",
+    "obsidian": "^1.16.0",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "sucrase": "^3.35.1"
+  },
+  "private": true
+}

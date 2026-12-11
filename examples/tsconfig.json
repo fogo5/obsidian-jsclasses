@@ -1,0 +1,18 @@
+{
+  // Editor support only (autocomplete / type errors). The plugin strips types itself.
+  "compilerOptions": {
+    "target": "ES2021",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "lib": ["DOM", "DOM.Iterable", "ES2021"],
+    "types": [],
+    "paths": {
+      "obsidian": ["../node_modules/obsidian"],
+      "@codemirror/*": ["../node_modules/@codemirror/*"]
+    }
+  },
+  "include": ["*.ts"]
+}
